@@ -1,0 +1,7 @@
+{
+  "name": "Ride.rs on the storm",
+  "description": "A motorcycle weather planner for the ride to work and back.",
+  "framework": "tokio-rs/topcoat",
+  "deployment": "Docker Compose",
+  "port": 8080
+}

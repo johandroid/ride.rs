@@ -1,0 +1,30 @@
+# Include from the http block. Use a dedicated hostname, never a path prefix.
+# Example for a trusted network. Terminate TLS before exposing it to the Internet.
+map $http_upgrade $tiempo_connection {
+    default upgrade;
+    ''      close;
+}
+
+limit_req_zone $binary_remote_addr zone=tiempo_requests:10m rate=10r/s;
+
+server {
+    listen 80;
+    server_name tiempo.example.org;
+    access_log off;
+    client_max_body_size 16k;
+
+    location / {
+        # For a proxy on the same host as a loopback deployment, use
+        # proxy_pass http://127.0.0.1:8080;
+        proxy_pass http://tiempo:8080;
+        proxy_http_version 1.1;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection $tiempo_connection;
+        proxy_cache off;
+        proxy_buffering off;
+        limit_req zone=tiempo_requests burst=60 nodelay;
+        limit_req_status 429;
+    }
+}

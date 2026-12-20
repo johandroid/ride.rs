@@ -1,0 +1,15 @@
+.vendor-reference/
+/target/
+.env
+*.sqlite*
+
+/private-trip/
+/weather-cache/
+
+/dist/
+/.agents/
+/.aws/
+/.codex/
+/node_modules/
+/.venv/
+*.osm.pbf

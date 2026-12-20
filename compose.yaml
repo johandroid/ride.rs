@@ -1,0 +1,21 @@
+services:
+  tiempo:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    environment:
+      MODE: ${MODE:-fixture}
+      OPEN_METEO_CORRIDOR: ${OPEN_METEO_CORRIDOR:-}
+      PHOTON: ${PHOTON:-}
+      VALHALLA: ${VALHALLA:-}
+      OPEN_METEO_PERSONAL_LAT_LON: ${OPEN_METEO_PERSONAL_LAT_LON:-}
+    volumes: ["cache:/data"]
+    read_only: true
+    tmpfs: ["/tmp:size=16m"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 384m
+    cpus: 1.5
+    pids_limit: 96
+    stop_grace_period: 30s
+volumes:
+  cache:

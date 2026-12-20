@@ -1,0 +1,9 @@
+*
+!Cargo.toml
+!Cargo.lock
+!apps/**
+!crates/**
+!config/**
+!LICENSE
+!LICENSES.md
+!docs/dependencies.tsv

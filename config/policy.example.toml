@@ -1,0 +1,27 @@
+# Proposed starting policy only. These are NOT official safe driving thresholds.
+[weather]
+max_forecast_days = 5
+rain_risk_mm_per_hour = 0.1
+rain_probability_caution_percent = 40
+motorcycle_gust_caution_kmh = 35
+motorcycle_gust_high_kmh = 55
+car_gust_caution_kmh = 60
+visibility_m_caution = 500
+
+[coverage]
+minimum_fraction_for_positive_verdict = 0.85
+max_weather_age_minutes = 75
+max_incident_age_minutes = 15
+
+[refresh]
+weather_minutes = 15
+forecast_minutes = 45
+traffic_minutes = 4
+snapshot_stale_minutes = 120
+manual_cooldown_seconds = 120
+max_parallel_provider_requests = 3
+
+[ui]
+default_vehicle = "motorcycle"
+default_direction = "terrassa_to_barcelona"
+timezone = "Europe/Madrid"

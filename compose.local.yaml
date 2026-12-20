@@ -1,0 +1,13 @@
+# Private, loopback-only trip. Never enable behind a public proxy.
+services:
+  tiempo:
+    environment:
+      MODE: regional
+      OPEN_METEO_CORRIDOR: personal
+      CACHE_PATH: /data/weather.sqlite
+      PRIVATE_INSTANCE: "1"
+      LOCAL_TRIP: /run/tiempo/route.json
+    volumes:
+      - ./weather-cache:/data
+      - ./private-trip/route.json:/run/tiempo/route.json:ro
+    user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
